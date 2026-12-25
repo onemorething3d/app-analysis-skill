@@ -5,7 +5,7 @@
 ![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-6E56CF)
 ![Language](https://img.shields.io/badge/Language-한국어-2EA043)
 
-<a href="https://onemorething3d.github.io/app-analysis-skill/"><img src="https://github.com/user-attachments/assets/422feeed-1e77-4ac4-b2a9-76bb124f06fa" width="100%" alt="app-analysis 소개. AI 에이전트에 한 줄로 요청하면 앱의 통신 서버, 서명 방식, 키 위치를 찾고, 대상에 맞는 분석 도구를 골라 실행한다."></a>
+<a href="https://onemorething3d.github.io/app-analysis-skill/"><picture><source media="(max-width: 767px)" srcset="https://onemorething3d.github.io/app-analysis-skill/app-analysis-mobile.webp"><img src="https://github.com/user-attachments/assets/422feeed-1e77-4ac4-b2a9-76bb124f06fa" width="100%" alt="app-analysis 소개. AI 에이전트에 한 줄로 요청하면 앱의 통신 서버, 서명 방식, 키 위치를 찾고, 대상에 맞는 분석 도구를 골라 실행한다."></picture></a>
 
 APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 도구를 골라 GUI 없이 실행하고, 큰 분석 결과를 적은 토큰으로 읽는다.
 
