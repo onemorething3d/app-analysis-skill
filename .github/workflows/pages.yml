@@ -19,7 +19,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - run: gh release download v0.1.4 -p app-analysis.mp4 -D site
+      - run: gh release download v0.1.4 -p 'app-analysis*' -D site
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/configure-pages@v6
