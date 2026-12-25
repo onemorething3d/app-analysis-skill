@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="990" viewBox="0 44 800 990" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">분석 절차</title>
+<desc id="flow-desc">파일의 정체를 파악하고 정적 분석을 진행한다. 답을 얻지 못하면 동적 분석을 거친다. 결과를 보고한 뒤 수정 요청이 있을 때 재빌드하고 서명한다.</desc>
+<style>
+  .heading, .body, .label { font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #1d2830; }
+  .heading { font-size: 22px; font-weight: 700; }
+  .body { font-size: 18px; fill: #53636d; }
+  .number { font-size: 26px; fill: #0891b2; }
+  .label { font-size: 16px; fill: #53636d; }
+  .tool { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 18px; fill: #53636d; }
+</style>
+<rect y="44" width="800" height="990" rx="16" fill="#ffffff"/>
+<path d="M400 136 V175" fill="none" stroke="#0891b2" stroke-width="2"/><path d="M395 175 L400 184 L405 175" fill="none" stroke="#0891b2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400 272 V311" fill="none" stroke="#0891b2" stroke-width="2"/><path d="M395 311 L400 320 L405 311" fill="none" stroke="#0891b2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400 590 V629" fill="none" stroke="#0891b2" stroke-width="2"/><path d="M395 629 L400 638 L405 629" fill="none" stroke="#0891b2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400 722 V761" fill="none" stroke="#0891b2" stroke-width="2"/><path d="M395 761 L400 770 L405 761" fill="none" stroke="#0891b2" stroke-width="2" stroke-linejoin="round"/>
+<path d="M400 858 V897" fill="none" stroke="#53636d" stroke-width="2" stroke-dasharray="5 6"/><path d="M395 897 L400 906 L405 897" fill="none" stroke="#53636d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="280" y="84" width="240" height="52" rx="26" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2"/>
+<text x="400" y="117" class="heading" text-anchor="middle">분석할 파일</text>
+<rect x="180" y="184" width="440" height="88" rx="14" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2"/>
+<text x="400" y="224" class="heading" text-anchor="middle"><tspan class="number">1</tspan><tspan dx="12">정체 파악</tspan></text>
+<text x="400" y="253" class="body" text-anchor="middle">형식 · CPU · 보호 여부</text>
+<rect x="40" y="320" width="720" height="270" rx="14" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2"/>
+<text x="64" y="365" class="heading"><tspan class="number">2</tspan><tspan dx="12">정적 분석</tspan></text>
+<text x="172" y="416" class="heading" text-anchor="middle">Java · Kotlin</text>
+<path d="M76 435 H268" stroke="#d2dbe0" stroke-width="1"/>
+<text x="172" y="469" class="tool" text-anchor="middle">JADX</text>
+<text x="172" y="499" class="tool" text-anchor="middle">JEB</text>
+<text x="400" y="416" class="heading" text-anchor="middle">프레임워크</text>
+<path d="M304 435 H496" stroke="#d2dbe0" stroke-width="1"/>
+<text x="400" y="469" class="tool" text-anchor="middle">blutter</text>
+<text x="400" y="499" class="tool" text-anchor="middle">Il2CppDumper</text>
+<text x="400" y="529" class="tool" text-anchor="middle">hermes-dec</text>
+<text x="400" y="559" class="tool" text-anchor="middle">asar</text>
+<text x="628" y="416" class="heading" text-anchor="middle">네이티브</text>
+<path d="M532 435 H724" stroke="#d2dbe0" stroke-width="1"/>
+<text x="628" y="469" class="tool" text-anchor="middle">IDA</text>
+<text x="628" y="499" class="tool" text-anchor="middle">Ghidra</text>
+<path d="M298 638 H502 L528 680 L502 722 H298 L272 680 Z" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2" stroke-linejoin="round"/>
+<text x="400" y="688" class="heading" text-anchor="middle">답을 얻었는가</text>
+<text x="419" y="753" class="label">예</text>
+<path d="M528 680 H581" fill="none" stroke="#53636d" stroke-width="2"/>
+<path d="M581 675 L590 680 L581 685" fill="none" stroke="#53636d" stroke-width="2" stroke-linejoin="round"/>
+<text x="558" y="668" class="label" text-anchor="middle">아니요</text>
+<rect x="590" y="638" width="170" height="84" rx="14" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2"/>
+<text x="675" y="674" class="heading" text-anchor="middle"><tspan class="number">3</tspan><tspan dx="12">동적 분석</tspan></text>
+<text x="675" y="704" class="body" text-anchor="middle">Frida</text>
+<path d="M675 722 V804 Q675 814 665 814 H629" fill="none" stroke="#53636d" stroke-width="2"/>
+<path d="M629 809 L620 814 L629 819" fill="none" stroke="#53636d" stroke-width="2" stroke-linejoin="round"/>
+<rect x="180" y="770" width="440" height="88" rx="14" fill="#f7f9fa" stroke="#0891b2" stroke-width="2"/>
+<text x="400" y="810" class="heading" text-anchor="middle">결과 보고</text>
+<text x="400" y="839" class="body" text-anchor="middle">근거 위치 · 확인하지 못한 점</text>
+<text x="420" y="889" class="label">수정 요청이 있을 때</text>
+<rect x="180" y="906" width="440" height="88" rx="14" fill="#f7f9fa" stroke="#d2dbe0" stroke-width="2"/>
+<text x="400" y="946" class="heading" text-anchor="middle"><tspan class="number">4</tspan><tspan dx="12">재빌드 · 서명</tspan></text>
+<text x="400" y="975" class="body" text-anchor="middle">apktool · zipalign · apksigner</text>
+</svg>

@@ -37,6 +37,7 @@ ilspycmd -t 네임스페이스.클래스 $W/dll/이름.dll
 
 ```bash
 unzip -qjo 앱.apk 'lib/armeabi-v7a/libil2cpp.so' 'assets/bin/Data/Managed/Metadata/global-metadata.dat' -d $W/in
+mkdir -p $W/out   # 폴더가 없으면 결과가 Il2CppDumper 설치 폴더에 저장돼요
 DOTNET_ROLL_FORWARD=Major dotnet ~/tools/il2cppdumper/Il2CppDumper.dll $W/in/libil2cpp.so $W/in/global-metadata.dat $W/out </dev/null   # 2초. script.json·il2cpp.h·dump.cs
 $S/il2cpp_ida_apply.py $W/in/libil2cpp.so $W/out/script.json $W/out/il2cpp.h   # run_in_background, 약 3분
 # 끝나면: idb_open(input_path="$W/in/libil2cpp.so", run_auto_analysis=false)  → 5초에 열려요

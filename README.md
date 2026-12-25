@@ -4,6 +4,21 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
 
 > *An agent skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. Built for Claude Code; also usable from Codex CLI and Antigravity CLI. The instructions are written in Korean.*
 
+![Codex CLI가 app-analysis 스킬로 데모 APK를 분석하는 터미널 화면. 스킬 문서를 읽고 JADX로 디컴파일한 뒤 통신 서버와 요청 서명 방식을 코드 위치와 함께 답한다.](docs/images/demo.gif)
+
+**그림 1.** Codex CLI에서 스킬을 사용해 APK를 분석한 예. 시험용으로 제작한 앱을 대상으로 하였다. 실제 실행 기록으로 구성한 화면이며, 요청문과 일부 명령은 간추렸고 대기 시간은 줄였다(실제 소요 시간 약 35초).
+
+## 분석 절차
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/flow-dark.svg">
+    <img src="docs/images/flow-light.svg" width="640" alt="분석 절차 흐름도. 정체 파악, 정적 분석 순으로 진행하고, 답을 얻지 못하면 동적 분석을 거쳐 결과를 보고한다. 수정 요청이 있을 때만 재빌드하고 서명한다.">
+  </picture>
+</p>
+
+**그림 2.** 분석 절차. 2단계(정적 분석)에서 답을 얻지 못한 경우에만 동적 분석을 수행한다.
+
 ## 1. 분석 대상과 도구
 
 | 대상 | 사용 도구 |
@@ -56,10 +71,10 @@ cp -R /tmp/app-analysis-skill/skills/app-analysis .agents/skills/
 
 ### 3.4 분석 도구
 
-분석 도구는 저장소에 포함되어 있지 않으므로 별도로 설치한다. 누락된 도구는 저장소를 받은 폴더에서 다음 명령으로 확인한다. 도구별 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)에 정리되어 있다.
+분석 도구는 저장소에 포함되어 있지 않으므로 별도로 설치한다. 누락된 도구는 내려받은 저장소 폴더 안에서 다음 명령으로 확인한다. 도구별 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)에 정리되어 있다.
 
 ```bash
-app-analysis-skill/skills/app-analysis/scripts/doctor.sh
+skills/app-analysis/scripts/doctor.sh
 ```
 
 ## 4. 사용법
@@ -85,6 +100,10 @@ app-analysis-skill/skills/app-analysis/scripts/doctor.sh
 | `gadget_patch.py` | APK에 Frida gadget을 삽입한다 |
 | `frida-android` | Frida용 에뮬레이터와 frida-server를 시작하고 종료한다 |
 | `mcp/frida_mcp.py`, `mcp/imhex_mcp.py` | Frida와 ImHex를 위한 소형 MCP 서버다 |
+
+![같은 함수의 디컴파일 결과를 위아래로 비교한 그림. 적용 전에는 sub_AF5A10처럼 주소만 보이고, 적용 후에는 ShootAR_Bullet__OnTriggerEnter, GetComponent_Enemy, Destroy 같은 이름이 보인다.](docs/images/before-after.png)
+
+**그림 3.** `il2cpp_ida_apply.py` 적용 전후의 IDA 디컴파일 결과. 적용 후에는 총알이 적과 충돌하면 두 객체를 제거하는 함수임을 이름만으로 파악할 수 있다. 반복 코드와 형 변환은 생략하였다. 표본은 MIT 라이선스로 공개된 [ShootAR](https://github.com/AnimaRain/ShootAR) v0.5.0이다.
 
 ## 6. 한계
 
