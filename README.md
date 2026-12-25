@@ -15,10 +15,6 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
 
 > *An agent skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. Built for Claude Code; also usable from Codex CLI and Antigravity CLI. The instructions are written in Korean.*
 
-<p align="center"><img src="docs/images/demo.gif" width="720" alt="Codex CLI 화면 녹화. notes.apk 분석을 요청하자 app-analysis 스킬을 읽고 명령을 실행한 뒤, 통신 서버와 HMAC-SHA256 요청 서명 방식을 답한다."></p>
-
-**그림 1.** Codex CLI에서 스킬로 APK를 분석하는 화면. 시험용으로 제작한 앱을 대상으로 실제 터미널 화면을 녹화하였다. 요청문은 스크립트로 입력하였고 2배속으로 재생된다(실제 분석 시간 24초).
-
 ## 분석 절차
 
 <p align="center">
@@ -28,7 +24,7 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
   </picture>
 </p>
 
-**그림 2.** 분석 절차. 2단계(정적 분석)에서 답을 얻지 못한 경우에만 동적 분석을 수행한다.
+**그림 1.** 분석 절차. 2단계(정적 분석)에서 답을 얻지 못한 경우에만 동적 분석을 수행한다.
 
 ## 1. 분석 대상과 도구
 
@@ -63,7 +59,7 @@ IDA와 JEB는 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대
   </picture>
 </p>
 
-**그림 3.** 구성. 에이전트는 스킬의 절차와 규칙을 읽고 분석 도구를 GUI 없이 실행한다. 분석 도구는 MCP 서버로 실행하는 것과 스크립트로 실행하는 것으로 나뉘며, IDA는 두 방법을 모두 사용한다. Pro로 표기한 도구는 해당 방법에 Pro 에디션이 필요하다. 스크립트로 실행하는 IDA에는 idalib을 지원하는 Home 이상의 에디션이 필요하다. JADX와 JEB의 MCP 서버를 시작하는 스크립트도 포함되어 있다.
+**그림 2.** 구성. 에이전트는 스킬의 절차와 규칙을 읽고 분석 도구를 GUI 없이 실행한다. 분석 도구는 MCP 서버로 실행하는 것과 스크립트로 실행하는 것으로 나뉘며, IDA는 두 방법을 모두 사용한다. Pro로 표기한 도구는 해당 방법에 Pro 에디션이 필요하다. 스크립트로 실행하는 IDA에는 idalib을 지원하는 Home 이상의 에디션이 필요하다. JADX와 JEB의 MCP 서버를 시작하는 스크립트도 포함되어 있다.
 
 | 에이전트 | 스킬 위치 | 확인 범위 |
 |---|---|---|
@@ -134,7 +130,7 @@ skills/app-analysis/scripts/doctor.sh
 
 ![같은 함수의 디컴파일 결과를 위아래로 비교한 그림. 적용 전에는 sub_AF5A10처럼 주소만 보이고, 적용 후에는 ShootAR_Bullet__OnTriggerEnter, GetComponent_Enemy, Destroy 같은 이름이 보인다.](docs/images/before-after.png)
 
-**그림 4.** `il2cpp_ida_apply.py` 적용 전후의 IDA 디컴파일 결과. 적용 후에는 총알이 적과 충돌하면 두 객체를 제거하는 함수임을 이름만으로 파악할 수 있다. 반복 코드와 형 변환은 생략하였다. 표본은 MIT 라이선스로 공개된 [ShootAR](https://github.com/AnimaRain/ShootAR) v0.5.0이다.
+**그림 3.** `il2cpp_ida_apply.py` 적용 전후의 IDA 디컴파일 결과. 적용 후에는 총알이 적과 충돌하면 두 객체를 제거하는 함수임을 이름만으로 파악할 수 있다. 반복 코드와 형 변환은 생략하였다. 표본은 MIT 라이선스로 공개된 [ShootAR](https://github.com/AnimaRain/ShootAR) v0.5.0이다.
 
 ## 6. 한계
 
@@ -149,4 +145,4 @@ skills/app-analysis/scripts/doctor.sh
 
 ## 8. 라이선스
 
-이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다. 그림 3의 에이전트·도구 아이콘과 상표는 각 소유자의 것으로, 제품을 식별하기 위해서만 사용하였으며 MIT 라이선스가 적용되지 않는다. 이 프로젝트는 해당 제품의 제작사와 제휴 관계가 없다.
+이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다. 그림 2의 에이전트·도구 아이콘과 상표는 각 소유자의 것으로, 제품을 식별하기 위해서만 사용하였으며 MIT 라이선스가 적용되지 않는다. 이 프로젝트는 해당 제품의 제작사와 제휴 관계가 없다.
