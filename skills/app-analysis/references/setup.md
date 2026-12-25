@@ -28,3 +28,10 @@ npm install -g @electron/asar
 | split APK 합치기 | [APKEditor](https://github.com/REAndroid/APKEditor) 릴리스를 `~/tools/apkeditor/APKEditor.jar`로 |
 
 `claude mcp add`의 `$S`는 실제 절대 경로로 바꿔요. 등록한 MCP는 새 세션부터 보여요.
+
+다른 에이전트에서는 등록 명령만 달라요.
+
+| | 명령 실행형 | HTTP형(JEB) |
+|---|---|---|
+| Codex CLI | `codex mcp add 이름 -- 명령` | `codex mcp add 이름 --url 주소` |
+| Antigravity CLI | `agy mcp add 이름 명령` | `agy mcp add --type http 이름 주소` |

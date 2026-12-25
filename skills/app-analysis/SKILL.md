@@ -7,7 +7,7 @@ description: 컴파일된 파일(APK·DEX·.so·dylib·exe·펌웨어), 데스�
 
 도구는 묻지 말고 골라서 직접 켜요. 답에는 어떤 도구로 확인했는지와 확인하지 못한 것을 나눠 적어요.
 
-스크립트 폴더는 `${CLAUDE_SKILL_DIR}/scripts`예요. 참고 문서의 `$S`와 `scripts/`는 이 경로로 바꿔서 실행해요. 도구가 없거나 처음 쓰는 맥이면 `$S/doctor.sh`로 빠진 것을 보고 [references/setup.md](references/setup.md)를 읽어요.
+스크립트 폴더는 이 `SKILL.md`가 있는 폴더의 `scripts/`예요(Claude Code에서는 `${CLAUDE_SKILL_DIR}/scripts`). 참고 문서의 `$S`와 `scripts/`는 이 경로로 바꿔서 실행해요. 도구가 없거나 처음 쓰는 맥이면 `$S/doctor.sh`로 빠진 것을 보고 [references/setup.md](references/setup.md)를 읽어요.
 
 ## 범위
 
@@ -50,4 +50,4 @@ IDA·JEB·JADX는 **처음 쓰기 전에 그 도구의 참고 문서를 읽어�
 
 - **apktool** (`apktool-mcp-server`): 작업 폴더는 등록할 때 준 `--workspace`. 빌드할 때 `output_apk`를 꼭 지정해요.
 - **LIEF** (ELF·Mach-O·PE 수정): `uv run --with lief python -I 스크립트.py`.
-- MCP 도구가 목록에 안 보이면 ToolSearch로 찾아요. Ghidra MCP와 ImHex 내장 MCP는 등록하지 않는 편이 나아요(도구 목록이 토큰을 많이 쓰고, ImHex 내장 MCP는 앱이 죽을 수 있어요).
+- MCP 도구가 목록에 안 보이면 Claude Code에서는 ToolSearch로 찾고, 등록되지 않았으면 명령줄 도구로 진행해요. Ghidra MCP와 ImHex 내장 MCP는 등록하지 않는 편이 나아요(도구 목록이 토큰을 많이 쓰고, ImHex 내장 MCP는 앱이 죽을 수 있어요).

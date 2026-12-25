@@ -1,75 +1,102 @@
 # app-analysis
 
-APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 **Claude Code 스킬**이에요. 상황에 맞는 도구를 고르고, 창 없이 켜고, 큰 결과를 토큰을 아끼며 읽는 방법이 들어 있어요. macOS(Apple Silicon)용이고 문서는 한국어예요.
+APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 분석 도구를 고르는 기준, 도구를 GUI 없이 실행하는 방법, 큰 분석 결과를 적은 토큰으로 읽는 방법을 담고 있다. Claude Code를 기준으로 작성했으며, 같은 `SKILL.md` 형식을 읽는 Codex CLI와 Antigravity CLI(`agy`)에서도 사용할 수 있다. 대상 환경은 Apple Silicon 기반 macOS이고, 스킬 본문은 한국어로 작성되어 있다.
 
-> *A Claude Code skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. The instructions are written in Korean.*
+> *An agent skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. Built for Claude Code; also usable from Codex CLI and Antigravity CLI. The instructions are written in Korean.*
 
-## 할 수 있는 일
+## 1. 분석 대상과 도구
 
-| 대상 | 쓰는 도구 |
+| 대상 | 사용 도구 |
 |---|---|
 | APK (Java·Kotlin) | JADX, JEB Pro, apktool |
 | Flutter / Unity / React Native | blutter / Il2CppDumper·Cpp2IL / hermes-dec |
 | Electron·.NET·Go·Rust·WebAssembly | asar, ilspycmd, IDA, wabt |
 | `.so`·dylib·ELF·PE | IDA(idalib), Ghidra |
-| 실행 중인 값 보기 | Frida (에뮬레이터, gadget) |
-| 고쳐서 다시 빌드·서명 | apktool, zipalign, apksigner |
+| 실행 중인 값 확인 | Frida (에뮬레이터, gadget) |
+| 수정 후 재빌드·서명 | apktool, zipalign, apksigner |
 
-IDA와 JEB는 유료이고 없어도 돼요. 없으면 Ghidra와 JADX를 써요.
+IDA와 JEB는 유료 소프트웨어이며 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대체한다.
 
-## 설치
+## 2. 지원 에이전트
 
-Claude Code에서:
+| 에이전트 | 스킬 위치 | 확인 범위 |
+|---|---|---|
+| Claude Code | 플러그인 또는 `~/.claude/skills/` | 플러그인 설치, 실제 APK 분석 |
+| Codex CLI | `~/.agents/skills/` 또는 프로젝트의 `.agents/skills/` | 프로젝트 폴더에서 스킬 인식, 스크립트 실행, 소형 바이너리 분석 |
+| Antigravity CLI | 프로젝트의 `.agents/skills/` | 스킬 인식과 문서 읽기 |
+
+본문에 나오는 `run_in_background`와 `ToolSearch`는 Claude Code의 기능 이름이다. 다른 에이전트에서는 각각 백그라운드 실행과 도구 검색에 해당하는 기능으로 대신한다.
+
+## 3. 설치
+
+### 3.1 Claude Code
 
 ```
 /plugin marketplace add onemorething3d/app-analysis-skill
 /plugin install app-analysis@app-analysis-skill
 ```
 
-플러그인 없이 쓰려면:
+### 3.2 Codex CLI
 
 ```bash
 git clone https://github.com/onemorething3d/app-analysis-skill
-cp -R app-analysis-skill/skills/app-analysis ~/.claude/skills/
+mkdir -p ~/.agents/skills
+cp -R app-analysis-skill/skills/app-analysis ~/.agents/skills/
 ```
 
-분석 도구는 따로 설치해요. 무엇이 빠졌는지는 아래 명령으로 보고, 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)를 봐요.
+### 3.3 Antigravity CLI
+
+분석 작업을 하는 프로젝트 폴더에서 실행한다.
 
 ```bash
-~/.claude/skills/app-analysis/scripts/doctor.sh
+git clone https://github.com/onemorething3d/app-analysis-skill /tmp/app-analysis-skill
+mkdir -p .agents/skills
+cp -R /tmp/app-analysis-skill/skills/app-analysis .agents/skills/
 ```
 
-## 쓰는 법
+### 3.4 분석 도구
 
-평소처럼 부탁하면 돼요.
+분석 도구는 저장소에 포함되어 있지 않으므로 별도로 설치한다. 누락된 도구는 저장소를 받은 폴더에서 다음 명령으로 확인한다. 도구별 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)에 정리되어 있다.
+
+```bash
+app-analysis-skill/skills/app-analysis/scripts/doctor.sh
+```
+
+## 4. 사용법
+
+별도의 명령 없이 일반적인 문장으로 요청한다.
 
 - "이 APK 분석해줘. 어떤 서버와 통신해?"
 - "이 `.so`에서 `check_login`이 무슨 일을 하는지 봐줘"
 - "두 버전에서 바뀐 부분 비교해줘"
 
-## 들어 있는 스크립트
+스킬이 자동으로 호출되지 않으면 요청에 스킬 이름 `app-analysis`를 함께 적는다.
 
-| 파일 | 하는 일 |
+## 5. 포함된 스크립트
+
+| 파일 | 기능 |
 |---|---|
-| `jadx_mcp.sh` | jadx-ai-mcp 서버를 GUI 없이, 127.0.0.1에만 켜요 |
-| `jeb_mcp.sh` | JEB Pro의 MCP 서버를 GUI 없이 켜요 |
-| `ghidra_ask.py` | Ghidra를 잠깐 켜서 질문 몇 개만 하고 꺼요 |
-| `il2cpp_ida_apply.py`, `cpp2il_ida_apply.py`, `blutter_ida_apply.py` | Unity·Flutter 함수 이름을 IDA에 창 없이 입혀요 |
-| `il2cpp_meta_dump.py` | 실행 중인 Unity 앱에서 메타데이터를 꺼내요 |
-| `gadget_patch.py` | Frida gadget을 APK에 넣어요 |
-| `frida-android` | Frida용 에뮬레이터와 frida-server를 켜고 꺼요 |
-| `mcp/frida_mcp.py`, `mcp/imhex_mcp.py` | Frida·ImHex용 작은 MCP 서버 |
+| `doctor.sh` | 설치된 도구와 누락된 도구를 표시한다 |
+| `jadx_mcp.sh` | jadx-ai-mcp 서버를 GUI 없이 127.0.0.1에서만 실행한다 |
+| `jeb_mcp.sh` | JEB Pro의 MCP 서버를 GUI 없이 실행한다 |
+| `ghidra_ask.py` | Ghidra를 실행해 지정한 질의를 처리한 뒤 종료한다 |
+| `il2cpp_ida_apply.py`, `cpp2il_ida_apply.py`, `blutter_ida_apply.py` | Unity·Flutter 함수 이름을 IDA 데이터베이스에 적용한다 |
+| `il2cpp_meta_dump.py` | 실행 중인 Unity 앱의 메모리에서 메타데이터를 추출한다 |
+| `gadget_patch.py` | APK에 Frida gadget을 삽입한다 |
+| `frida-android` | Frida용 에뮬레이터와 frida-server를 시작하고 종료한다 |
+| `mcp/frida_mcp.py`, `mcp/imhex_mcp.py` | Frida와 ImHex를 위한 소형 MCP 서버다 |
 
-## 한계
+## 6. 한계
 
-- Apple Silicon 맥에서만 시험했어요.
-- JADX·JEB 헤드리스 런처는 각 프로그램의 내부 클래스를 써서, 새 버전에서 깨질 수 있어요(확인한 버전: jadx-ai-mcp 6.5.0, JEB 5.48.0).
-- 암호화된 Unity 메타데이터를 가진 앱으로는 시험하지 못했어요.
+- Apple Silicon Mac에서만 시험하였다.
+- JADX와 JEB의 헤드리스 런처는 각 프로그램의 내부 클래스를 사용하므로 새 버전에서 동작하지 않을 수 있다. 기준 버전은 jadx-ai-mcp 6.5.0과 JEB 5.48.0이다.
+- 메타데이터가 암호화된 Unity 앱으로는 시험하지 못하였다.
+- Antigravity CLI에서는 스크립트 실행까지 확인하지 못하였다.
 
-## 책임 있는 사용
+## 7. 책임 있는 사용
 
-본인 앱, 허락받은 보안 점검, CTF·교육, 상호운용·개인 연구에 쓰세요. 라이선스·결제 검사를 없앤 복제본을 만들거나 남의 서비스를 허락 없이 건드리는 데 쓰지 마세요. 스킬에도 같은 규칙이 들어 있어요. 지역의 법과 앱 약관을 지키는 책임은 사용자에게 있어요.
+이 스킬은 본인이 만든 앱, 허락받은 보안 점검, CTF와 교육, 상호운용 및 개인 연구를 위한 것이다. 라이선스나 결제 검사를 제거한 복제본을 만들거나 타인의 서비스를 허락 없이 조작하는 데 사용해서는 안 된다. 같은 규칙이 스킬 본문에도 포함되어 있다. 관련 법률과 앱 약관을 준수할 책임은 사용자에게 있다.
 
-## 라이선스
+## 8. 라이선스
 
-이 저장소의 코드와 문서는 [MIT](LICENSE)예요. 각 분석 도구는 포함돼 있지 않고, 저마다의 라이선스를 따라요.
+이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다.
