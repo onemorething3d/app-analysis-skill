@@ -30,18 +30,29 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
 | 실행 중인 값 확인 | Frida (에뮬레이터, gadget) |
 | 수정 후 재빌드·서명 | apktool, zipalign, apksigner |
 
-IDA와 JEB는 유료 소프트웨어이며 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대체한다.
+IDA와 JEB는 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대체한다. 에디션별 지원 범위는 다음과 같다(2026년 12월 제작사 비교표 기준).
+
+| 도구 | 에디션 | MCP 서버 | GUI 없는 실행 | 비고 |
+|---|---|---|---|---|
+| IDA | Free | 불가 | 불가 | Ghidra로 대체한다 |
+| | Home | 공식 서버 가능 | 가능 | 비상업용이다. `ida-pro-mcp`의 지원 여부는 명시되어 있지 않다 |
+| | Pro | 가능 | 가능 | 이 스킬의 기준 환경이다 |
+| JEB | CE | 미확인 | 불가 | APK(Dalvik) 디컴파일러가 없으므로 JADX로 대체한다 |
+| | Android | 미확인 | 불가 | `jeb_mcp.sh start`를 사용할 수 없다 |
+| | Pro | 가능 | 가능 | 이 스킬의 기준 환경이다 |
+
+이 스킬은 IDA에 [`ida-pro-mcp`](https://github.com/mrexodia/ida-pro-mcp)를 사용하며, 해당 프로젝트는 IDA Pro를 요구하고 IDA Free를 지원하지 않는다. 제작사의 [공식 IDA MCP 서버](https://github.com/HexRaysSA/ida-mcp)는 IDA 9.4 이상이 필요하며 이 스킬에서는 시험하지 않았다. 에디션별 기능은 [IDA](https://docs.hex-rays.com/editions-and-licenses/ida-features-by-edition)와 [JEB](https://www.pnfsoftware.com/jeb/#features-matrix)의 비교표에서 확인할 수 있다.
 
 ## 2. 지원 에이전트
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/arch-dark.svg">
-    <img src="docs/images/arch-light.svg" width="640" alt="구조도. 에이전트가 app-analysis 스킬의 SKILL.md와 references를 읽고, MCP 서버나 scripts를 통해 분석 도구를 실행한다.">
+    <img src="docs/images/arch-light.svg" width="640" alt="구조도. 에이전트가 app-analysis 스킬의 SKILL.md와 references를 읽고, MCP 서버나 스크립트로 분석 도구를 실행한다.">
   </picture>
 </p>
 
-**그림 3.** 구성. 에이전트는 스킬의 절차와 규칙을 읽고 MCP 서버나 스크립트를 통해 분석 도구를 GUI 없이 실행한다. JADX와 JEB의 MCP 서버를 시작하는 스크립트도 포함되어 있다.
+**그림 3.** 구성. 에이전트는 스킬의 절차와 규칙을 읽고 분석 도구를 GUI 없이 실행한다. 분석 도구는 MCP 서버로 실행하는 것과 스크립트로 실행하는 것으로 나뉘며, IDA는 두 방법을 모두 사용한다. Pro로 표기한 도구는 해당 방법에 Pro 에디션이 필요하다. 스크립트로 실행하는 IDA에는 idalib을 지원하는 Home 이상의 에디션이 필요하다. JADX와 JEB의 MCP 서버를 시작하는 스크립트도 포함되어 있다.
 
 | 에이전트 | 스킬 위치 | 확인 범위 |
 |---|---|---|
@@ -127,4 +138,4 @@ skills/app-analysis/scripts/doctor.sh
 
 ## 8. 라이선스
 
-이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다. 그림 3의 도구 아이콘과 상표는 각 소유자의 것으로, 도구를 식별하기 위해서만 사용하였으며 MIT 라이선스가 적용되지 않는다. 이 프로젝트는 해당 도구의 제작사와 제휴 관계가 없다.
+이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다. 그림 3의 에이전트·도구 아이콘과 상표는 각 소유자의 것으로, 제품을 식별하기 위해서만 사용하였으며 MIT 라이선스가 적용되지 않는다. 이 프로젝트는 해당 제품의 제작사와 제휴 관계가 없다.

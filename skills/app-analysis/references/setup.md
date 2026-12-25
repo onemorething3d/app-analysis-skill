@@ -17,8 +17,8 @@ npm install -g @electron/asar
 |---|---|
 | JADX MCP | `uv tool install git+https://github.com/zinja-coder/jadx-mcp-server`, jadx-gui 플러그인 `jadx-ai-mcp`(`jadx plugins --install "github:zinja-coder:jadx-ai-mcp"`) → `claude mcp add -s user jadx-mcp-server -- jadx_mcp_server` |
 | apktool MCP | https://github.com/zinja-coder/apktool-mcp-server 를 받아 `--workspace 폴더`로 등록 |
-| JEB Pro(유료) | `/Applications/JEB-버전/`에 설치 → `claude mcp add -s user -t http jeb http://localhost:8425/mcp`, GUI는 `jeb-gui` 8426 |
-| IDA 9+(유료) | https://github.com/mrexodia/ida-pro-mcp . idalib을 켠 파이썬에서 `idalib-mcp --stdio`로 등록. `*_ida_apply.py`도 그 파이썬으로 실행해요 |
+| JEB Pro(유료, CE·Android 에디션은 창 없는 실행이 안 돼요) | `/Applications/JEB-버전/`에 설치 → `claude mcp add -s user -t http jeb http://localhost:8425/mcp`, GUI는 `jeb-gui` 8426 |
+| IDA Pro 9+(유료, Free는 안 돼요) | https://github.com/mrexodia/ida-pro-mcp . idalib을 켠 파이썬에서 `idalib-mcp --stdio`로 등록. `*_ida_apply.py`도 그 파이썬으로 실행해요 |
 | Ghidra | `brew install ghidra openjdk@25`, `uv tool install "ghidra-mcp[headless] @ git+https://github.com/LaurieWired/GhidraMCP"`, 릴리스의 `GhidraMCP.jar`를 `~/tools/ghidra-mcp/`에 |
 | Frida MCP | `claude mcp add -s user frida -- $S/mcp/frida_mcp.py`, `$S/frida-android fetch` |
 | Frida용 에뮬레이터 | `sdkmanager "emulator" "system-images;android-35;google_apis;arm64-v8a"` → `avdmanager create avd -n frida_lab -k "system-images;android-35;google_apis;arm64-v8a"`(Play 스토어 이미지는 루트가 안 돼요) |
