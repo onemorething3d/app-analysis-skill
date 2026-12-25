@@ -1,6 +1,6 @@
 {
   "name": "app-analysis",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "APK·네이티브 바이너리·데스크톱 앱·웹 JavaScript를 분석하는 macOS용 에이전트 스킬",
   "author": { "name": "onemorething3d" },
   "license": "MIT",
