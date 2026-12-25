@@ -1,6 +1,13 @@
 # app-analysis
 
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-000000?logo=apple&logoColor=white)
+![Agents](https://img.shields.io/badge/Agents-Claude%20Code%20%7C%20Codex%20%7C%20Antigravity-6E56CF)
+![Language](https://img.shields.io/badge/Language-한국어-2EA043)
+
 APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 분석 도구를 고르는 기준, 도구를 GUI 없이 실행하는 방법, 큰 분석 결과를 적은 토큰으로 읽는 방법을 담고 있다. Claude Code를 기준으로 작성했으며, 같은 `SKILL.md` 형식을 읽는 Codex CLI와 Antigravity CLI(`agy`)에서도 사용할 수 있다. 대상 환경은 Apple Silicon 기반 macOS이고, 스킬 본문은 한국어로 작성되어 있다.
+
+[분석 절차](#분석-절차) · [대상과 도구](#1-분석-대상과-도구) · [지원 에이전트](#2-지원-에이전트) · [설치](#3-설치) · [사용법](#4-사용법) · [스크립트](#5-포함된-스크립트)
 
 > *An agent skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. Built for Claude Code; also usable from Codex CLI and Antigravity CLI. The instructions are written in Korean.*
 
