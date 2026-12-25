@@ -9,8 +9,6 @@
 
 APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 도구를 골라 GUI 없이 실행하고, 큰 분석 결과를 적은 토큰으로 읽는다.
 
-[분석 절차](#분석-절차) · [대상과 도구](#1-분석-대상과-도구) · [지원 에이전트](#2-지원-에이전트) · [설치](#3-설치) · [사용법](#4-사용법) · [스크립트](#5-포함된-스크립트)
-
 > *An agent skill for static and dynamic analysis of Android apps, native binaries, desktop apps and web JavaScript on Apple Silicon Macs. Built for Claude Code; also usable from Codex CLI and Antigravity CLI. The instructions are written in Korean.*
 
 ## 분석 절차
