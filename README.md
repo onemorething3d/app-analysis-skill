@@ -7,9 +7,7 @@
 
 https://github.com/user-attachments/assets/00426673-dc71-485c-9ea4-641b39d23236
 
-**소개 영상** (34초, 소리 있음). Codex CLI 장면은 시험용으로 제작한 앱을 분석한 실제 녹화를 빠르게 재생한 것이다(실제 분석 시간 18초).
-
-APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 분석 도구를 고르는 기준, 도구를 GUI 없이 실행하는 방법, 큰 분석 결과를 적은 토큰으로 읽는 방법을 담고 있다. Claude Code를 기준으로 작성했으며, 같은 `SKILL.md` 형식을 읽는 Codex CLI와 Antigravity CLI(`agy`)에서도 사용할 수 있다. 대상 환경은 Apple Silicon 기반 macOS이고, 스킬 본문은 한국어로 작성되어 있다.
+APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는 AI 코딩 에이전트용 스킬이다. 대상에 맞는 도구를 골라 GUI 없이 실행하고, 큰 분석 결과를 적은 토큰으로 읽는다.
 
 [분석 절차](#분석-절차) · [대상과 도구](#1-분석-대상과-도구) · [지원 에이전트](#2-지원-에이전트) · [설치](#3-설치) · [사용법](#4-사용법) · [스크립트](#5-포함된-스크립트)
 
@@ -24,8 +22,6 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
   </picture>
 </p>
 
-**그림 1.** 분석 절차. 2단계(정적 분석)에서 답을 얻지 못한 경우에만 동적 분석을 수행한다.
-
 ## 1. 분석 대상과 도구
 
 | 대상 | 사용 도구 |
@@ -37,7 +33,7 @@ APK, 네이티브 바이너리, 데스크톱 앱, 웹 JavaScript를 분석하는
 | 실행 중인 값 확인 | Frida (에뮬레이터, gadget) |
 | 수정 후 재빌드·서명 | apktool, zipalign, apksigner |
 
-IDA와 JEB는 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대체한다. 에디션별 지원 범위는 다음과 같다(2026년 12월 제작사 비교표 기준).
+IDA와 JEB는 필수가 아니다. 없으면 Ghidra와 JADX로 대체한다. 에디션별 지원 범위는 다음과 같다(2026년 12월 기준).
 
 | 도구 | 에디션 | MCP 서버 | GUI 없는 실행 | 비고 |
 |---|---|---|---|---|
@@ -48,7 +44,7 @@ IDA와 JEB는 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대
 | | Android | 미확인 | 불가 | `jeb_mcp.sh start`를 사용할 수 없다 |
 | | Pro | 가능 | 가능 | 이 스킬의 기준 환경이다 |
 
-이 스킬은 IDA에 [`ida-pro-mcp`](https://github.com/mrexodia/ida-pro-mcp)를 사용하며, 해당 프로젝트는 IDA Pro를 요구하고 IDA Free를 지원하지 않는다. 제작사의 [공식 IDA MCP 서버](https://github.com/HexRaysSA/ida-mcp)는 IDA 9.4 이상이 필요하며 이 스킬에서는 시험하지 않았다. 에디션별 기능은 [IDA](https://docs.hex-rays.com/editions-and-licenses/ida-features-by-edition)와 [JEB](https://www.pnfsoftware.com/jeb/#features-matrix)의 비교표에서 확인할 수 있다.
+IDA는 [`ida-pro-mcp`](https://github.com/mrexodia/ida-pro-mcp)로 연결한다. 에디션 비교표: [IDA](https://docs.hex-rays.com/editions-and-licenses/ida-features-by-edition), [JEB](https://www.pnfsoftware.com/jeb/#features-matrix)
 
 ## 2. 지원 에이전트
 
@@ -59,15 +55,11 @@ IDA와 JEB는 필수가 아니다. 두 도구가 없으면 Ghidra와 JADX로 대
   </picture>
 </p>
 
-**그림 2.** 구성. 에이전트는 스킬의 절차와 규칙을 읽고 분석 도구를 GUI 없이 실행한다. 분석 도구는 MCP 서버로 실행하는 것과 스크립트로 실행하는 것으로 나뉘며, IDA는 두 방법을 모두 사용한다. Pro로 표기한 도구는 해당 방법에 Pro 에디션이 필요하다. 스크립트로 실행하는 IDA에는 idalib을 지원하는 Home 이상의 에디션이 필요하다. JADX와 JEB의 MCP 서버를 시작하는 스크립트도 포함되어 있다.
-
 | 에이전트 | 스킬 위치 | 확인 범위 |
 |---|---|---|
 | Claude Code | 플러그인 또는 `~/.claude/skills/` | 플러그인 설치, 실제 APK 분석 |
 | Codex CLI | `~/.agents/skills/` 또는 프로젝트의 `.agents/skills/` | 프로젝트 폴더에서 스킬 인식, 스크립트 실행, 소형 바이너리 분석 |
 | Antigravity CLI | 프로젝트의 `.agents/skills/` | 스킬 인식과 문서 읽기 |
-
-본문에 나오는 `run_in_background`와 `ToolSearch`는 Claude Code의 기능 이름이다. 다른 에이전트에서는 각각 백그라운드 실행과 도구 검색에 해당하는 기능으로 대신한다.
 
 ## 3. 설치
 
@@ -98,7 +90,7 @@ cp -R /tmp/app-analysis-skill/skills/app-analysis .agents/skills/
 
 ### 3.4 분석 도구
 
-분석 도구는 저장소에 포함되어 있지 않으므로 별도로 설치한다. 누락된 도구는 내려받은 저장소 폴더 안에서 다음 명령으로 확인한다. 도구별 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)에 정리되어 있다.
+분석 도구는 별도로 설치한다. 저장소 폴더에서 다음 명령을 실행하면 누락된 도구가 표시된다. 설치 방법은 [setup.md](skills/app-analysis/references/setup.md)에 있다.
 
 ```bash
 skills/app-analysis/scripts/doctor.sh
@@ -130,7 +122,7 @@ skills/app-analysis/scripts/doctor.sh
 
 ![같은 함수의 디컴파일 결과를 위아래로 비교한 그림. 적용 전에는 sub_AF5A10처럼 주소만 보이고, 적용 후에는 ShootAR_Bullet__OnTriggerEnter, GetComponent_Enemy, Destroy 같은 이름이 보인다.](docs/images/before-after.png)
 
-**그림 3.** `il2cpp_ida_apply.py` 적용 전후의 IDA 디컴파일 결과. 적용 후에는 총알이 적과 충돌하면 두 객체를 제거하는 함수임을 이름만으로 파악할 수 있다. 반복 코드와 형 변환은 생략하였다. 표본은 MIT 라이선스로 공개된 [ShootAR](https://github.com/AnimaRain/ShootAR) v0.5.0이다.
+`il2cpp_ida_apply.py` 적용 전후. 표본: [ShootAR](https://github.com/AnimaRain/ShootAR) v0.5.0 (MIT)
 
 ## 6. 한계
 
@@ -145,4 +137,4 @@ skills/app-analysis/scripts/doctor.sh
 
 ## 8. 라이선스
 
-이 저장소의 코드와 문서는 [MIT 라이선스](LICENSE)를 따른다. 분석 도구는 저장소에 포함되어 있지 않으며 각 도구의 라이선스를 따른다. 그림 2의 에이전트·도구 아이콘과 상표는 각 소유자의 것으로, 제품을 식별하기 위해서만 사용하였으며 MIT 라이선스가 적용되지 않는다. 이 프로젝트는 해당 제품의 제작사와 제휴 관계가 없다.
+[MIT 라이선스](LICENSE)를 따른다. 분석 도구는 각 도구의 라이선스를 따른다. 구조도의 아이콘과 상표는 각 소유자의 것으로 MIT 라이선스가 적용되지 않으며, 이 프로젝트는 해당 제작사와 제휴 관계가 없다.
