@@ -1,0 +1,7 @@
+{
+  "name": "app-analysis-skill",
+  "owner": { "name": "onemorething3d" },
+  "plugins": [
+    { "name": "app-analysis", "source": "./", "description": "앱·바이너리 분석 스킬 (macOS)" }
+  ]
+}

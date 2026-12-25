@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.class
+*.apk
+*.i64
+*.so
+*.jar

@@ -1,0 +1,45 @@
+#!/bin/sh
+# frida-server on a rootable emulator/device.
+#   frida-android fetch           download frida-server and gadget (arm64) from the Frida GitHub releases
+#   frida-android boot            start the frida_lab emulator (prints its serial)
+#   frida-android start [serial]  push (if needed) and start frida-server
+#   frida-android stop  [serial]  stop frida-server
+#   frida-android off   [serial]  shut the emulator down
+set -eu
+VER=${FRIDA_VERSION:-17.32.3}
+DIR=${APP_ANALYSIS_TOOLS:-$HOME/tools}/frida
+BIN=$DIR/frida-server-$VER-android-arm64
+R=/data/local/tmp/frida-server-$VER
+PORT=5610
+SERIAL=${2:-emulator-$PORT}
+a() { adb -s "$SERIAL" "$@"; }
+case ${1:-} in
+fetch)
+  mkdir -p "$DIR"; cd "$DIR"
+  for f in frida-server-$VER-android-arm64 frida-gadget-$VER-android-arm64.so; do
+    [ -s "$f" ] && { echo "have $f"; continue; }
+    curl -fL -o "$f.xz" "https://github.com/frida/frida/releases/download/$VER/$f.xz" && xz -d "$f.xz" && echo "got $f"
+  done ;;
+boot)
+  SERIAL=emulator-$PORT
+  if ! a get-state >/dev/null 2>&1; then
+    nohup "${ANDROID_HOME:-$HOME/Library/Android/sdk}/emulator/emulator" -avd frida_lab -port $PORT -no-snapshot-save -no-audio -no-boot-anim \
+      >"$HOME/Library/Logs/frida-lab-emulator.log" 2>&1 &
+  fi
+  i=0
+  until [ "$(a shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; do
+    i=$((i + 1)); [ $i -lt 90 ] || { echo "boot timed out" >&2; exit 1; }; sleep 2
+  done
+  echo "$SERIAL" ;;
+start)
+  a root >/dev/null 2>&1 || true
+  a wait-for-device
+  [ "$(a shell id -u | tr -d '\r')" = 0 ] || { echo "$SERIAL: no root (Play Store image?)" >&2; exit 1; }
+  [ -s "$BIN" ] || { echo "missing $BIN; run: frida-android fetch" >&2; exit 1; }
+  a shell "[ -x $R ]" || { a push "$BIN" $R >/dev/null; a shell chmod 755 $R; }
+  a shell "pidof frida-server-$VER >/dev/null" || a shell "$R -D"
+  sleep 1; a shell "pidof frida-server-$VER" >/dev/null && echo "$SERIAL: frida-server $VER running" ;;
+stop) a shell "pkill -f $R" || true; echo "$SERIAL: stopped" ;;
+off) a emu kill ;;
+*) sed -n '2,7p' "$0"; exit 2 ;;
+esac
